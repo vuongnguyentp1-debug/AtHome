@@ -1,0 +1,99 @@
+﻿<Window x:Class="RevitApiOnline.Properties.Shared.Wpf.Window1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RevitApiOnline.Properties.Shared.Wpf"
+        mc:Ignorable="d"
+        Title="Window1" Height="300" Width="400">
+    <Window.Resources>
+        <Style x:Key="TextBlockStyle"  TargetType="TextBlock">
+            <Setter Property="Foreground" Value="Pink"/>
+            <Setter Property="Background" Value="Green"/>
+
+        </Style>
+        <Style  x:Key="lableStyle" TargetType="Label">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+
+
+        </Style>
+    </Window.Resources>
+    <Grid Margin="5">
+        <!--Bo cuc tonng-->
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="0.55*"/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition Height=" 50"/>
+
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="30*"/>
+            <ColumnDefinition Width="15*"/>
+            <ColumnDefinition Width="30*"/>
+            <ColumnDefinition Width="20"/>
+        </Grid.ColumnDefinitions>
+        <!--bo cuc tong-->
+        <Grid Grid.Row="0" Grid.Column="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Border BorderBrush="Black" BorderThickness="1">
+                <Label Style="{StaticResource lableStyle}" Content="Cancel " Grid.Row="2" Grid.Column="1"/>
+            </Border >
+            <Border Grid.Row="0" Grid.Column="1" BorderBrush="Black" BorderThickness="0 1 1 1">
+                <Label Content="AA"/>
+            </Border>
+            <Label Grid.RowSpan="2"  Grid.ColumnSpan="2" Style="{StaticResource lableStyle }" Grid.Row="1" Content="VuongNguyen "/>
+            <Border BorderBrush="Blue" Grid.Row="1" Grid.ColumnSpan="2" BorderThickness="1 1 1 1" />
+
+
+        </Grid>
+
+        <TextBlock  Style="{StaticResource TextBlockStyle}"  Text="Wall Type" Grid.Column="1"/>
+        <TextBlock Style ="{StaticResource TextBlockStyle}"  Text="Vuong" Grid.Column="2"  />
+
+        <Label Style="{StaticResource lableStyle}" Content="Cancel " Grid.Row="2" HorizontalAlignment="Left" Width="85" Grid.ColumnSpan="2" Margin="119,0,0,49" Grid.RowSpan="2"/>
+        <TextBox TextChanged="textBoxValueChange" x:Name="textBoxDemo" Grid.Row="2" Grid.ColumnSpan="1" HorizontalContentAlignment="Center" Text="API Revit" Margin="30,9,30,10"/>
+        <Button Click="btnOK" Content="Ok" Grid.Column="1" Grid.Row="3" Margin="0,49,0,0" Grid.RowSpan="2"/>
+        <StackPanel Grid.Row="3" VerticalAlignment="Center" Orientation="Horizontal" Height="15"  >
+            <CheckBox  x:Name="checkBoxAll" Content=" All" IsChecked="True"/>
+            <CheckBox  x:Name="checkBoxMale" Content=" Male" />
+            <CheckBox  x:Name="checkBoxFeMale" Content=" FeMale" />
+        </StackPanel>
+        <GroupBox Header="Vuong Is HandSome" Grid.Row="3" Margin="0,49,0,0" Grid.RowSpan="2">
+            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                <RadioButton Content="Yes"></RadioButton>
+                <RadioButton IsChecked="True" Content="Very Yes"></RadioButton>
+                <RadioButton Content="OK"></RadioButton>
+            </StackPanel>
+        </GroupBox>
+        <GroupBox Header="Vuong Is HandSome" Grid.Row="3" Grid.Column="2" Margin="0,49,0,0" Grid.RowSpan="2">
+            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                
+                <RadioButton >
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                        <Label   VerticalContentAlignment="Center" Content="Male"  Foreground="Red"/>
+                        <Image  Width="20" Source="/RevitApiOnline;component/Properties/Shared/Wpf/tải xuống.png" ></Image>
+
+                        
+                     </StackPanel>
+                        
+                 
+                </RadioButton>
+                <Separator Width="10" Opacity="0"></Separator>
+                <RadioButton IsChecked="True" VerticalContentAlignment="Center"  Content="FeMale"></RadioButton>
+            </StackPanel>
+        </GroupBox>
+
+    </Grid>
+</Window>

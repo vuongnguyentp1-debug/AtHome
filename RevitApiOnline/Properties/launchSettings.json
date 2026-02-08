@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "RevitApiOnline": {
+      "commandName": "Project"
+    },
+    "RunRevit ": {
+      "commandName": "Executable",
+      "executablePath": "D:\\22. BIM\\Revit 2025\\Revit.exe"
+    }
+  }
+}

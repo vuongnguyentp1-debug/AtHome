@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+	<AddIn Type="Command">
+		<Text>Command RevitApiOnline</Text>
+		<Description>RevitApiOnline</Description>
+		<Assembly>ApiOnline\RevitApiOnline.dll</Assembly>
+		<FullClassName>RevitApiOnline.Command</FullClassName>
+		<ClientId>d39f60fe-5c88-474d-a681-0af8344c2956</ClientId>
+		<VendorId>RevitApiOnline</VendorId>
+		<VendorDescription>RevitApiOnline</VendorDescription>
+	</AddIn>
+	<AddIn Type="Application">
+		<Name>Application RevitApiOnline</Name>
+		<Assembly>ApiOnline\RevitApiOnline.dll</Assembly>
+		<FullClassName>RevitApiOnline.App</FullClassName>
+		<ClientId>700a7c30-e916-4531-ac79-962e15ec48e9</ClientId>
+		<VendorId>RevitApiOnline</VendorId>
+		<VendorDescription>RevitApiOnline</VendorDescription>
+	</AddIn>
+</RevitAddIns>

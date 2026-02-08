@@ -1,0 +1,82 @@
+﻿<Window x:Class="RevitApiOnline.FamilyChange.ChangeFamilyTypeWpf"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:RevitApiOnline.FamilyChange"
+             mc:Ignorable="d" 
+             Height="400" Width="400"
+        d:DataContext="{d:DesignInstance local:GridDataContext}">
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition/>
+            <RowDefinition Height="30"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal">
+            <Label Content="FamilyCategory"/>
+            <Separator Opacity="0" Width="20"/>
+            <ComboBox SelectionChanged="familySelectionChanged" Name="comboboxCategoryChange"
+                      Width="200" SelectedItem="{Binding FamilyCategory,
+                UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding FamilyCategoryName}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </StackPanel>
+        <Button Content="Add" Click="btnAdd" Grid.Row="1" Width="100" HorizontalAlignment="Left"/>
+        <Button Content="OK" Click="btnOK" Grid.Row="4" Width="100" HorizontalAlignment="Right"/>
+        <Button Content="Clear" Click="btnClear" Grid.Row="4" Width="100" HorizontalAlignment="Left"/>
+        <DataGrid SelectionMode="Single" x:Name="dataGridChangeType" Grid.Row="2" AutoGenerateColumns="False" CanUserAddRows="False"
+                  ItemsSource="{Binding ObservableFamilyOriginTargets,UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}" >
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Family" Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ComboBox SelectedItem="{Binding Family,UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}" ItemsSource="{Binding Families}" 
+                                      SelectionChanged="comboboxFamily">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding FamilyName,UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="OriginType" Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ComboBox SelectedItem="{Binding OriginalType,UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}" 
+                                      ItemsSource="{Binding ListFamilyType,UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}" >
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding TypeName}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="-->>>" Width="50">
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="TargetType " Width="200">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ComboBox SelectedItem="{Binding TargetType,UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}" ItemsSource="{Binding ListFamilyType}" >
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding TypeName,UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
